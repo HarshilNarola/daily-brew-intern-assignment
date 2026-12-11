@@ -19,7 +19,7 @@ KNOWLEDGE BASE:
 """
 
 def call_llm(system, user):
-    """Gemini, always the big model. Returns (answer_text, input_tokens, output_tokens)."""
+    """Groq, always the big model. Returns (answer_text, input_tokens, output_tokens)."""
     return llm.call_llm(system, user, model=llm.BIG_MODEL)
 
 def answer(question):
@@ -28,7 +28,10 @@ def answer(question):
     text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
     return {"question": question, "answer": text,
             "input_tokens": tok_in, "output_tokens": tok_out,
-            "latency_s": round(time.time() - start, 2)}
+            "latency_s": round(time.time() - start, 2),
+            # added: separate real API time from retry waits (flaky network)
+            "api_latency_s": llm.last_call["api_latency_s"],
+            "retries": llm.last_call["retries"]}
 
 if __name__ == "__main__":
     questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]

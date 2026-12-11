@@ -14,15 +14,15 @@ Take-home for "Daily Brew", a made-up D2C coffee brand. Doing **Part B** (make t
 ## How to run
 ```
 pip install -r requirements.txt
-cp .env.example .env   # add GEMINI_API_KEY
+cp .env.example .env   # add GROQ_API_KEY
 python baseline.py     # -> results_baseline.json
 python brewbuddy.py    # -> results_mine.json
 ```
 
 ## Conventions
-- Python 3.11+, standard library first; the only dependencies are `google-genai`, `python-dotenv` and `flask`.
+- Python 3.11+, standard library first; the only dependencies are `httpx`, `python-dotenv` and `flask`.
 - Always open files with `encoding="utf-8"`. This is Windows, and the KB contains ₹ and °.
-- Token counts must come from the API's `usage_metadata`, never from estimates.
+- Token counts must come from the API's `usage` field, never from estimates.
 - Every cost number goes through `llm.cost_inr()` so the formula stays in one place.
 
 ## Do not
