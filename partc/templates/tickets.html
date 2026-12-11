@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Open tickets{% endblock %}
+{% block body %}
+<h1>Open tickets <span class="muted">({{ cards|length }}, longest waiting first)</span></h1>
+{% if not cards %}<div class="card">No open tickets. 🎉</div>{% endif %}
+{% for c in cards %}{% set t = c.ticket %}{% set o = c.order %}
+<div class="card" id="{{ t.ticket_id }}">
+  <div class="grid">
+    <div>
+      <b>{{ t.ticket_id }}</b> · {{ t.channel }} · {{ t.created_at[:16]|replace('T',' ') }}
+      {% if t.open_count > 1 %}<span class="badge flag">{{ t.open_count }} open tickets</span>{% endif %}
+      <div style="margin:6px 0 2px">“{{ t.message }}”</div>
+      <div class="muted">from {{ t.customer_phone }} · <a href="{{ url_for('search', q=t.customer_phone) }}">all orders</a></div>
+    </div>
+    <div>
+      {% if o %}
+        <div class="muted">Latest order</div>
+        <b>{{ o.order_id }}</b> <span class="badge s-{{ o.status }}">{{ o.status }}</span>
+        {% if o.order_id in stuck_ids %}<span class="badge flag">stuck &gt;{{ stuck_days }}d</span>{% endif %}
+        <div>{{ o['items'] }} · ₹{{ o.total }}</div>
+        <div class="muted">placed {{ o.created_at[:10] }}{% if o.shipped_at %} · shipped {{ o.shipped_at[:10] }} via {{ o.courier }} ({{ o.awb }}){% endif %}{% if o.delivered_at %} · delivered {{ o.delivered_at[:10] }}{% endif %}</div>
+      {% else %}
+        <span class="badge flag">no order found for this phone</span>
+      {% endif %}
+    </div>
+  </div>
+  {% if c.notes %}<ul class="notes">{% for n in c.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="{{ url_for('send', ticket_id=t.ticket_id) }}">
+    <label class="muted" for="r-{{ t.ticket_id }}">Suggested reply (edit before sending)</label>
+    <textarea id="r-{{ t.ticket_id }}" name="reply">{{ c.suggestion }}</textarea>
+    <input type="hidden" name="suggested" value="{{ c.suggestion }}">
+    <input type="hidden" name="order_id" value="{{ o.order_id if o else '' }}">
+    {% if t.open_count > 1 %}
+    <label class="muted" style="display:block; margin-top:6px"><input type="checkbox" name="close_others" value="1" checked>
+      This reply also answers this customer's other {{ t.open_count - 1 }} open ticket{{ 's' if t.open_count > 2 }}: close them too</label>
+    {% endif %}
+    <div style="margin-top:8px; display:flex; gap:8px">
+      <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('r-{{ t.ticket_id }}').value); this.textContent='Copied ✓'">Copy</button>
+      <button type="button" onclick="document.getElementById('r-{{ t.ticket_id }}').value = {{ c.suggestion|tojson|forceescape }}">Reset</button>
+      <button class="primary" onclick="return confirm('Send this reply and close {{ t.ticket_id }}?')">Send &amp; close</button>
+    </div>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

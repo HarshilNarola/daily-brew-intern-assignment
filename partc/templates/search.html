@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block body %}
+<h1>Find a customer's orders</h1>
+<form method="get" class="card">
+  <input type="text" name="q" value="{{ q }}" placeholder="Phone, order ID (DB10231) or AWB (DL883201)" autofocus>
+  <button class="primary">Search</button>
+  <div class="muted" style="margin-top:6px">One box for all three. Phone formats like <code>+91 98765 00011</code> work too.</div>
+</form>
+
+{% if result %}
+  {% if not result.orders %}
+    <div class="card">No orders found for <b>{{ result.value }}</b> <span class="muted">(searched as {{ result.kind|replace('_',' ') }})</span>.</div>
+  {% else %}
+    {% set o0 = result.orders[0] %}
+    <div class="card">
+      <b>{{ o0.customer_name }}</b> · {{ result.phone }} · {{ result.orders|length }} order{{ 's' if result.orders|length > 1 }}
+      <span class="muted">· matched by {{ result.kind|replace('_',' ') }}{% if result.matched_order_id %} ({{ result.matched_order_id }}, highlighted){% endif %} · newest first</span>
+    </div>
+    <table>
+      <tr><th>Order</th><th>Placed</th><th>Status</th><th>Courier / AWB</th><th>Shipped</th><th>Delivered</th><th>Items</th><th>Total</th></tr>
+      {% for o in result.orders %}
+      <tr class="{{ 'match' if o.order_id == result.matched_order_id }}">
+        <td><b>{{ o.order_id }}</b></td>
+        <td>{{ o.created_at[:16]|replace('T',' ') }}</td>
+        <td><span class="badge s-{{ o.status }}">{{ o.status }}</span>
+            {% if o.order_id in stuck_ids %}<br><span class="badge flag">stuck &gt;{{ stuck_days }}d</span>{% endif %}</td>
+        <td>{{ o.courier or '–' }}<br><span class="muted">{{ o.awb or '' }}</span></td>
+        <td>{{ (o.shipped_at or '–')[:10] }}</td>
+        <td>{{ (o.delivered_at or '–')[:10] }}</td>
+        <td>{{ o['items'] }}</td>
+        <td>₹{{ o.total }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endif %}
+{% endblock %}

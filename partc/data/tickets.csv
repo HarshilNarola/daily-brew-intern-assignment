@@ -1,0 +1,67 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T518,9927444411,2026-10-14T15:02:29,instagram,"Hi, any update on my order?",open
+T564,7604964877,2026-10-19T01:13:34,whatsapp,where is my order??,closed
+T513,8628979677,2026-10-21T06:57:39,whatsapp,my order is still not delivered,open
+T524,7180683495,2026-10-25T07:53:30,email,where is my order??,open
+T536,9413767259,2026-11-07T09:24:38,email,"Ordered ages ago, still nothing. Update please",open
+T506,7331042851,2026-11-13T03:56:20,whatsapp,where is my order??,open
+T531,9546167207,2026-11-13T18:14:18,email,"It's been a week, where is my cold brew?",open
+T517,7274577747,2026-11-17T00:44:19,instagram,"Ordered ages ago, still nothing. Update please",open
+T505,7010959527,2026-11-17T08:20:47,whatsapp,Can you share tracking for my order?,open
+T552,9355431652,2026-11-18T13:58:47,phone,"Tracking shows delivered, not received",open
+T553,9312056676,2026-11-18T16:48:59,whatsapp,It says delivered but I didn't get anything,open
+T520,9290680319,2026-11-20T19:05:31,whatsapp,"I want a refund, the order never came",open
+T510,7582772358,2026-11-21T10:45:24,whatsapp,Please cancel and refund my order,open
+T562,7792161153,2026-11-22T14:58:56,whatsapp,my order is still not delivered,closed
+T557,7066178619,2026-11-22T15:03:26,whatsapp,Order kab aayega?,closed
+T533,7496963502,2026-11-22T22:48:37,whatsapp,where is my order??,open
+T507,8185571588,2026-11-23T12:38:35,whatsapp,order status please,open
+T512,8385815030,2026-11-23T17:10:33,email,where is my order??,open
+T516,9988126851,2026-11-23T22:31:29,whatsapp,my order is still not delivered,open
+T549,8358343665,2026-11-24T02:08:32,whatsapp,"Ordered ages ago, still nothing. Update please",open
+T544,6434254587,2026-11-24T04:39:43,email,where is my order??,open
+T537,7236796524,2026-11-24T05:38:49,whatsapp,my order is still not delivered,open
+T565,8966963683,2026-11-24T13:52:09,phone,where is my order??,closed
+T519,9181227723,2026-11-24T14:59:50,email,"It's been a week, where is my cold brew?",open
+T521,6354259618,2026-11-24T18:59:59,whatsapp,Order kab aayega?,open
+T559,9606044438,2026-11-24T20:58:31,whatsapp,Order kab aayega?,closed
+T554,7200718461,2026-11-24T22:13:35,whatsapp,It says delivered but I didn't get anything,open
+T514,6044649006,2026-11-25T00:00:30,whatsapp,Please cancel and refund my order,open
+T550,8358343665,2026-11-25T02:08:32,whatsapp,Still no delivery. Very disappointed!!,open
+T540,7676887844,2026-11-25T02:38:42,whatsapp,"Ordered ages ago, still nothing. Update please",open
+T545,6434254587,2026-11-25T04:39:43,whatsapp,Still no delivery. Very disappointed!!,open
+T538,7236796524,2026-11-25T05:38:49,email,Still no delivery. Very disappointed!!,open
+T542,9524102989,2026-11-25T05:55:54,phone,where is my order??,open
+T547,6249325957,2026-11-25T06:14:55,phone,order status please,open
+T515,6276652663,2026-11-25T06:54:03,email,order status please,open
+T525,8539972994,2026-11-25T10:53:10,phone,"Hi, any update on my order?",open
+T532,9426300975,2026-11-25T15:30:27,whatsapp,"Paise wapas chahiye, order nahi aaya",open
+T529,7319995413,2026-11-25T15:43:31,whatsapp,order status please,open
+T526,9043205340,2026-11-25T18:05:44,email,order status please,open
+T528,8943945568,2026-11-25T18:18:45,whatsapp,my order is still not delivered,open
+T527,9662282546,2026-11-25T20:08:03,whatsapp,Can you share tracking for my order?,open
+T530,9424971056,2026-11-25T21:18:09,phone,Can you share tracking for my order?,open
+T534,7456980137,2026-11-26T01:54:59,whatsapp,order status please,open
+T551,8358343665,2026-11-26T02:08:32,whatsapp,Still no delivery. Very disappointed!!,open
+T541,7676887844,2026-11-26T02:38:42,whatsapp,"Worst experience, nobody replies. Need my order NOW",open
+T566,9123400000,2026-11-26T04:15:46,email,order status please,open
+T546,6434254587,2026-11-26T04:39:43,whatsapp,"Worst experience, nobody replies. Need my order NOW",open
+T539,7236796524,2026-11-26T05:38:49,whatsapp,This is the 3rd time I'm asking. Where is my order???,open
+T543,9524102989,2026-11-26T05:55:54,email,This is the 3rd time I'm asking. Where is my order???,open
+T548,6249325957,2026-11-26T06:14:55,whatsapp,Still no delivery. Very disappointed!!,open
+T558,6577442871,2026-11-26T08:03:25,whatsapp,where is my order??,closed
+T511,6007855531,2026-11-26T10:28:58,whatsapp,where is my order??,open
+T556,6512452474,2026-11-26T11:16:46,email,where is my order??,closed
+T563,9612893834,2026-11-26T16:50:58,email,where is my order??,closed
+T503,8918287122,2026-11-26T18:30:07,instagram,order status please,open
+T509,8614025252,2026-11-26T23:26:36,email,Can you share tracking for my order?,open
+T535,6747515907,2026-11-27T02:06:24,whatsapp,Can you share tracking for my order?,open
+T504,6195857069,2026-11-27T04:23:10,whatsapp,my order is still not delivered,open
+T523,9309995131,2026-11-27T05:44:36,email,Order kab aayega?,open
+T508,6271644067,2026-11-27T07:10:58,phone,where is my order??,open
+T560,8893667922,2026-11-27T07:40:45,email,Can you share tracking for my order?,closed
+T561,7245785244,2026-11-27T08:30:38,email,my order is still not delivered,closed
+T555,8433246831,2026-11-27T08:54:11,whatsapp,"Tracking shows delivered, not received",open
+T522,6028484755,2026-11-27T09:28:39,whatsapp,Order kab aayega?,open

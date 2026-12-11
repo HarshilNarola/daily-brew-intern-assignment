@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}WISMO desk{% endblock %} · Daily Brew support</title>
+<style>
+  :root { --ink:#1f2328; --muted:#656d76; --line:#d8dee4; --bg:#f6f8fa; --brand:#6b3f1d;
+          --red:#cf222e; --red-bg:#ffebe9; --amber:#9a6700; --amber-bg:#fff8c5; --green:#1a7f37; --green-bg:#dafbe1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:10px 20px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:17px; }
+  header nav a { color:#f3e7dc; text-decoration:none; margin-right:16px; }
+  header nav a.on { color:#fff; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+  header .asof { margin-left:auto; font-size:13px; opacity:.85; }
+  main { max-width:1100px; margin:0 auto; padding:20px; }
+  h1 { font-size:20px; margin:4px 0 14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); background:var(--bg); }
+  tr.match td { background:#ddf4ff; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:10px; white-space:nowrap; }
+  .s-packed { background:#eaeef2; color:#424a53; } .s-shipped { background:#ddf4ff; color:#0969da; }
+  .s-delivered { background:var(--green-bg); color:var(--green); } .s-returned { background:var(--amber-bg); color:var(--amber); }
+  .flag { background:var(--red-bg); color:var(--red); }
+  .muted { color:var(--muted); font-size:13px; }
+  input[type=text] { font-size:16px; padding:9px 12px; width:min(460px,100%); border:1px solid var(--line); border-radius:6px; }
+  button { font-size:14px; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+  textarea { width:100%; min-height:96px; font:inherit; padding:9px; border:1px solid var(--line); border-radius:6px; }
+  .notes { background:var(--amber-bg); border-radius:6px; padding:6px 10px; margin:8px 0; font-size:13px; }
+  .notes li { margin:2px 0; }
+  .msg { padding:9px 12px; border-radius:6px; margin-bottom:14px; }
+  .msg.ok { background:var(--green-bg); } .msg.error { background:var(--red-bg); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <b>☕ Daily Brew · WISMO desk</b>
+  <nav>
+    <a href="{{ url_for('search') }}" class="{{ 'on' if request.endpoint == 'search' }}">Search</a>
+    <a href="{{ url_for('tickets') }}" class="{{ 'on' if request.endpoint == 'tickets' }}">Open tickets ({{ nav_counts.tickets }})</a>
+    <a href="{{ url_for('flags') }}" class="{{ 'on' if request.endpoint == 'flags' }}">Flags ({{ nav_counts.flags }})</a>
+  </nav>
+  <span class="asof" title="The tool's 'today'. Set PARTC_AS_OF to change it.">As of {{ as_of.strftime('%d %b %Y, %H:%M') }}</span>
+</header>
+<main>
+  {% for cat, m in get_flashed_messages(with_categories=true) %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

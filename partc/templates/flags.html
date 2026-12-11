@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Flags{% endblock %}
+{% block body %}
+<h1>Flags</h1>
+
+<h2 style="font-size:16px">Shipped more than {{ stuck_days }} days ago, still not delivered <span class="badge flag">{{ stuck|length }}</span></h2>
+<p class="muted">Oldest first. These need a courier escalation before the customer has to chase us.</p>
+<table>
+  <tr><th>Order</th><th>Customer</th><th>Shipped</th><th>Days since</th><th>Courier / AWB</th><th>Pin</th><th>Total</th></tr>
+  {% for o in stuck %}
+  <tr>
+    <td><a href="{{ url_for('search', q=o.order_id) }}"><b>{{ o.order_id }}</b></a></td>
+    <td>{{ o.customer_name }}<br><span class="muted">{{ o.customer_phone }}</span></td>
+    <td>{{ o.shipped_at[:10] }}</td>
+    <td><b>{{ o.days_since_shipped }}</b></td>
+    <td>{{ o.courier }}<br><span class="muted">{{ o.awb }}</span></td>
+    <td>{{ o.pincode }}</td>
+    <td>₹{{ o.total }}</td>
+  </tr>
+  {% else %}<tr><td colspan="7">None 🎉</td></tr>{% endfor %}
+</table>
+
+<h2 style="font-size:16px; margin-top:28px">Customers with more than 1 open ticket <span class="badge flag">{{ repeat|length }}</span></h2>
+<p class="muted">They are chasing us. Answer every ticket in one reply.</p>
+<table>
+  <tr><th>Customer</th><th>Open tickets</th><th>Ticket IDs</th><th>Waiting since</th></tr>
+  {% for c in repeat %}
+  <tr>
+    <td><a href="{{ url_for('search', q=c.customer_phone) }}">{{ c.name or 'unknown' }}</a><br><span class="muted">{{ c.customer_phone }}</span></td>
+    <td><b>{{ c.open_tickets }}</b></td>
+    <td>{% for tid in c.ticket_ids.split(', ') %}<a href="{{ url_for('tickets') }}#{{ tid }}">{{ tid }}</a>{{ ', ' if not loop.last }}{% endfor %}</td>
+    <td>{{ c.first_ticket[:16]|replace('T',' ') }}</td>
+  </tr>
+  {% else %}<tr><td colspan="4">None 🎉</td></tr>{% endfor %}
+</table>
+{% endblock %}
