@@ -199,6 +199,8 @@ Two of the tests are **regression tests for bugs found while building this**:
 | **1,00,000** | **yes** | **0.020 ms** | **0.031 ms** | **0.032 ms** |
 | 1,00,000 | no | 5.2 ms | 5.2 ms | 26 ms |
 
+*Exact timings change from run to run (a second run gave 0.011–0.018 ms indexed and 5–10 ms unindexed), but the scale doesn't: hundredths of a millisecond with indexes, milliseconds without.*
+
 - **Which index:** a B-tree index (SQLite's default) on each searchable column, so a lookup is O(log n) instead of scanning all n rows. With 100× more data, indexed search got only 1.3–2.1× slower. At 1 lakh orders, the unindexed searches are 170–810× slower than the indexed ones. `EXPLAIN QUERY PLAN` confirms `SEARCH … USING INDEX` instead of `SCAN orders`.
 - **Phone:** `(customer_phone, created_at DESC)`, a **composite** index. One index both finds the customer's orders and returns them newest-first, so there's no sort step. Without it, SQLite scans everything and then builds a temporary B-tree to sort.
 - **Order ID:** it's the `PRIMARY KEY`, which is already a unique index. The unindexed row still shows 5.2 ms because order-ID search then loads **all of that customer's orders by phone**, which is a full scan without the phone index.
@@ -225,5 +227,5 @@ Two of the tests are **regression tests for bugs found while building this**:
 | `eval/` | Questions, rubric, hand grades, `compare.py`, `judge.py` |
 | `CLAUDE.md` | Context and rules given to the AI coding tool |
 | `partc/` | Support tool: `app.py` (Flask), `db.py` (SQLite + queries), `replies.py` (templates), `generate_data.py`, `bench.py`, `test_partc.py`, `data/` |
-| `AI_NOTES.md` | Where the AI went wrong and how it was caught *(to come)* |
-| `ai-logs/` | AI session transcripts *(to come)* |
+| `AI_NOTES.md` | Where the AI went wrong and how it was caught, plus 1 decision made against the AI |
+| `ai-logs/` | Raw AI session transcripts (Claude Code `/export`) |
