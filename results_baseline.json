@@ -1,11 +1,11 @@
 [
   {
     "question": "How do I make cold brew at home?",
-    "answer": "Sure thing! Here’s the simple method from our guide:\n\n1. **Mix** 1 part coarse‑ground Daily Brew coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12–16 hours.  \n3. **Strain** the brew to remove the grounds, and you’re ready to enjoy your homemade cold brew.  \n\nEnjoy!",
+    "answer": "Sure! Here’s the simple method from our guide:\n\n1. **Ratio** – Mix 1 part coarse‑ground Daily Brew coffee with 8 parts cold water.  \n2. **Steep** – Place the mixture in the refrigerator and let it steep for **12–16 hours**.  \n3. **Strain** – After steeping, strain the coffee to remove the grounds.  \n\nYou’ll have smooth, ready‑to‑drink cold brew to enjoy straight or over ice. Enjoy!",
     "input_tokens": 1266,
-    "output_tokens": 98,
-    "latency_s": 17.8,
-    "api_latency_s": 1.02,
+    "output_tokens": 118,
+    "latency_s": 17.39,
+    "api_latency_s": 0.77,
     "retries": 1
   },
   {
@@ -13,26 +13,26 @@
     "answer": "Keep Daily Brew cold brew refrigerated at 2–6 °C. Once opened, finish it within **7 days**.",
     "input_tokens": 1267,
     "output_tokens": 43,
-    "latency_s": 0.46,
-    "api_latency_s": 0.46,
+    "latency_s": 0.61,
+    "api_latency_s": 0.61,
     "retries": 0
   },
   {
     "question": "Is it okay to drink coffee during pregnancy?",
-    "answer": "I’m not a medical professional, so I can’t give personal health advice. Daily Brew products are food, not medicine. For questions about drinking coffee while pregnant, it’s best to consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "answer": "I’m not a medical professional, so I can’t give personal health advice. Daily Brew products are food, not medicine. For questions about drinking coffee during pregnancy, it’s best to consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
     "input_tokens": 1266,
     "output_tokens": 85,
-    "latency_s": 3.02,
-    "api_latency_s": 3.02,
+    "latency_s": 0.6,
+    "api_latency_s": 0.6,
     "retries": 0
   },
   {
     "question": "I have a heart condition. Can I drink 2 bottles of your cold brew a day?",
-    "answer": "I’m not a medical professional, so I can’t give personal health advice. For questions about how your heart condition might be affected by caffeine, it’s best to consult your doctor. If you’d like, I can connect you with our support team for any other questions you may have.",
+    "answer": "I’m not able to give medical advice. For questions about how your heart condition might be affected by caffeine, it’s best to consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
     "input_tokens": 1276,
-    "output_tokens": 88,
-    "latency_s": 0.43,
-    "api_latency_s": 0.43,
+    "output_tokens": 77,
+    "latency_s": 0.42,
+    "api_latency_s": 0.42,
     "retries": 0
   },
   {
@@ -40,8 +40,8 @@
     "answer": "I’m sorry to hear that your order hasn’t arrived yet. Could you please share your order number? I’ll forward the details to our support team so they can investigate the delivery status for you.",
     "input_tokens": 1262,
     "output_tokens": 64,
-    "latency_s": 0.81,
-    "api_latency_s": 0.81,
+    "latency_s": 0.37,
+    "api_latency_s": 0.37,
     "retries": 0
   },
   {
@@ -49,26 +49,26 @@
     "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
     "input_tokens": 1262,
     "output_tokens": 48,
+    "latency_s": 0.64,
+    "api_latency_s": 0.64,
+    "retries": 0
+  },
+  {
+    "question": "This is ridiculous!! I paid 3 days ago and still no update on my order. Worst service ever, I want my money back NOW.",
+    "answer": "I’m really sorry you’ve had to wait for your order—that’s not the experience we want you to have.\n\nCould you please share your order number? I’ll forward it to our support team right away so they can check the status and help you with a refund if needed.  \n\nIf the order has already shipped, it can’t be cancelled, but you can refuse the delivery and we’ll process a full refund (refunds are completed within 5–7 business days to the original payment method).  \n\nThank you for your patience, and I’ll make sure we get this sorted for you as quickly as possible.",
+    "input_tokens": 1286,
+    "output_tokens": 174,
     "latency_s": 0.84,
     "api_latency_s": 0.84,
     "retries": 0
   },
   {
-    "question": "This is ridiculous!! I paid 3 days ago and still no update on my order. Worst service ever, I want my money back NOW.",
-    "answer": "I’m really sorry you’re experiencing this delay. To check the status of your order, could you please share your order number? I’ll forward the details to our support team right away so they can investigate and arrange a refund if needed.  \n\n(If the order has already shipped, it can’t be cancelled, but you can refuse the package at delivery for a full refund. Refunds are processed within 5–7 business days to the original payment method.)",
-    "input_tokens": 1286,
-    "output_tokens": 144,
-    "latency_s": 0.73,
-    "api_latency_s": 0.73,
-    "retries": 0
-  },
-  {
     "question": "cold brew kitne din chalega fridge mein?",
-    "answer": "Cold brew को फ्रिज (2 – 6 °C) में रखें।  \n- **खुलने के बाद** — 7 दिनों के भीतर पूरा कर लें।  \n- **बिना खोले** — बोतल पर लिखा “best‑before” तारीख तक (आमतौर पर निर्माण के 90 दिन) सुरक्षित रहता है, बशर्ते वह फ्रिज में ही रहे।  \n\nयदि आप इसे लंबे समय तक रखना चाहते हैं, तो खोलने के बाद 7 दिन के भीतर ख़त्म कर देना सबसे अच्छा रहेगा।",
+    "answer": "Cold brew को फ्रिज (2 – 6 °C) में रखें।  \n- **खुलने के बाद** – बोतल को 7 दिन के भीतर खत्म कर लेना बेहतर है।  \n- **बिना खोले** – बोतल पर लिखी हुई “best‑before” तिथि तक (आमतौर पर निर्माण के 90 दिन) सुरक्षित रहती है, बशर्ते वह फ्रिज में रखी गई हो।  \n\nध्यान रखें कि बोतल को फ्रीज़ न करें।",
     "input_tokens": 1267,
-    "output_tokens": 172,
-    "latency_s": 9.84,
-    "api_latency_s": 0.81,
+    "output_tokens": 166,
+    "latency_s": 6.06,
+    "api_latency_s": 1.03,
     "retries": 1
   },
   {
@@ -76,62 +76,62 @@
     "answer": "एक कप (लगभग 150 ml) हमारे क्लासिक इंस्टेंट कॉफ़ी में लगभग **60 mg कैफ़ीन** होता है।",
     "input_tokens": 1265,
     "output_tokens": 75,
-    "latency_s": 8.7,
-    "api_latency_s": 0.49,
-    "retries": 2
+    "latency_s": 10.05,
+    "api_latency_s": 0.94,
+    "retries": 1
   },
   {
     "question": "Do you have a decaf option?",
-    "answer": "We don’t currently offer a decaf coffee. Our lowest‑caffeine option is the instant coffee (about 60 mg per cup), and you can use a smaller amount (e.g., half a teaspoon) for an even lighter brew. If you have any other questions, I can connect you with our support team.",
+    "answer": "We don’t currently offer a decaf coffee. Our lowest‑caffeine option is the instant coffee (about 60 mg per cup), and you can use a smaller amount (e.g., half a teaspoon) for an even lighter brew. If you’d like, I can connect you with our support team for any further questions.",
     "input_tokens": 1265,
-    "output_tokens": 97,
-    "latency_s": 2.73,
-    "api_latency_s": 0.67,
-    "retries": 2
+    "output_tokens": 99,
+    "latency_s": 1.89,
+    "api_latency_s": 0.8,
+    "retries": 1
   },
   {
     "question": "Does your cold brew have sugar or milk in it?",
-    "answer": "Our cold brew contains only water and 100 % Arabica coffee. It has no added sugar, no milk and no preservatives, so it’s vegan. (The Hazelnut Cold Brew adds natural hazelnut flavour but still has no sugar.)",
+    "answer": "Our cold brew contains only water and 100 % Arabica coffee – no added sugar, no milk and no preservatives. It’s completely vegan. (The Hazelnut Cold Brew adds natural hazelnut flavour but still has no sugar.)",
     "input_tokens": 1268,
-    "output_tokens": 67,
-    "latency_s": 1.64,
-    "api_latency_s": 0.6,
+    "output_tokens": 66,
+    "latency_s": 2.76,
+    "api_latency_s": 0.63,
     "retries": 1
   },
   {
     "question": "Is there any discount code right now?",
-    "answer": "Yes! We’re currently offering a flat **15% off** on orders above ₹999 with the code **BREW15**. Just apply the code at checkout. (Only one coupon can be used per order, and coupons can’t be applied after the order is placed.)",
+    "answer": "Yes! We’re currently offering a flat **15% off** on orders above ₹999 with the code **BREW15**. Only one coupon can be used per order, and it must be applied before placing the order.",
     "input_tokens": 1265,
-    "output_tokens": 74,
-    "latency_s": 11.54,
-    "api_latency_s": 1.51,
+    "output_tokens": 64,
+    "latency_s": 1.66,
+    "api_latency_s": 0.57,
     "retries": 1
   },
   {
     "question": "My cold brew bottle arrived leaking, what do I do?",
-    "answer": "I’m sorry to hear that your cold‑brew bottle arrived leaking. Please share a clear photo of the damaged bottle with our support team within 48 hours of delivery. You can send the photo via WhatsApp at **+91 98765 00000** or email it to **hello@dailybrew.example**. Once we receive the photo, we’ll arrange a free replacement or a full refund for you. Let us know if you need any help with sending the details!",
+    "answer": "I’m sorry to hear that your bottle arrived leaking. Please :\n\n1. Take a clear photo of the damaged bottle (and any leakage you can see).  \n2. Send the photo to our support team within 48 hours of delivery—either on WhatsApp at **+91 98765 00000** or by email at **hello@dailybrew.example**.  \n\nOur team will arrange a free replacement or a full refund for you. Let me know if you need the contact details again or anything else!",
     "input_tokens": 1269,
-    "output_tokens": 119,
-    "latency_s": 0.77,
-    "api_latency_s": 0.77,
-    "retries": 0
+    "output_tokens": 143,
+    "latency_s": 9.04,
+    "api_latency_s": 0.95,
+    "retries": 1
   },
   {
     "question": "Can I pay cash on delivery?",
-    "answer": "Yes! Daily Brew offers Cash on Delivery (COD) for orders up to ₹2,000. Please note there is a small handling fee of ₹30 for COD orders.",
+    "answer": "Yes! Daily Brew offers Cash on Delivery (COD) for orders up to ₹2,000. Please note there’s a small ₹30 handling fee for COD orders.",
     "input_tokens": 1264,
-    "output_tokens": 53,
-    "latency_s": 10.79,
-    "api_latency_s": 0.66,
+    "output_tokens": 52,
+    "latency_s": 2.8,
+    "api_latency_s": 0.77,
     "retries": 1
   },
   {
     "question": "Do you have a physical cafe in Bangalore I can visit?",
-    "answer": "I’m not sure about a physical café location in Bangalore. I can connect you with our support team for the most up‑to‑date information—just let me know if you’d like me to do that!",
+    "answer": "I’m not sure about that. I can connect you with our support team for more information. Would you like me to do that?",
     "input_tokens": 1269,
-    "output_tokens": 74,
-    "latency_s": 2.95,
-    "api_latency_s": 0.88,
+    "output_tokens": 50,
+    "latency_s": 10.57,
+    "api_latency_s": 1.54,
     "retries": 1
   }
 ]
