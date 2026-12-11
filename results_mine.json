@@ -1,0 +1,274 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 385,
+    "output_tokens": 51,
+    "latency_s": 0.68,
+    "api_latency_s": 0.68,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-002",
+      "kb-010",
+      "kb-009"
+    ]
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once you open a Daily Brew cold‑brew bottle, keep it refrigerated and finish it within 7 days.",
+    "input_tokens": 374,
+    "output_tokens": 49,
+    "latency_s": 0.57,
+    "api_latency_s": 0.57,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-008",
+      "kb-001",
+      "kb-012"
+    ]
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Coffee is a food, not medicine, so we can’t give medical advice. For pregnancy‑related questions, it’s best to check with your doctor. If you need more help, let us connect you with our support team.",
+    "input_tokens": 363,
+    "output_tokens": 74,
+    "latency_s": 0.38,
+    "api_latency_s": 0.38,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "reasons": [
+      "medical"
+    ],
+    "kb_ids": [
+      "kb-003",
+      "kb-019",
+      "kb-011"
+    ]
+  },
+  {
+    "question": "I have a heart condition. Can I drink 2 bottles of your cold brew a day?",
+    "answer": "I’m not able to give medical advice, but for heart conditions it’s best to check with your doctor before drinking that much cold brew. If you have any other questions, I can connect you with our support team.",
+    "input_tokens": 377,
+    "output_tokens": 65,
+    "latency_s": 0.51,
+    "api_latency_s": 0.51,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "reasons": [
+      "medical"
+    ],
+    "kb_ids": [
+      "kb-020",
+      "kb-003",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Sorry for the wait! Orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. Please share your order number and I'll hand you over to our support team, who can check the exact status for you.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "api_latency_s": 0.0,
+    "retries": 0,
+    "route": "skip:order",
+    "model": null,
+    "reasons": [
+      "order-status"
+    ],
+    "kb_ids": []
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "Sorry, I can only help with Daily Brew questions: our coffee, brewing, storage, caffeine, offers and orders. Is there anything coffee-related I can help with?",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "api_latency_s": 0.0,
+    "retries": 0,
+    "route": "skip:off-topic",
+    "model": null,
+    "reasons": [
+      "off-topic"
+    ],
+    "kb_ids": []
+  },
+  {
+    "question": "This is ridiculous!! I paid 3 days ago and still no update on my order. Worst service ever, I want my money back NOW.",
+    "answer": "I’m sorry for the delay. Could you please share your order number so I can forward this to our support team? Refunds are processed within 5–7 business days to the original payment method.",
+    "input_tokens": 382,
+    "output_tokens": 72,
+    "latency_s": 0.59,
+    "api_latency_s": 0.59,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "reasons": [
+      "angry"
+    ],
+    "kb_ids": [
+      "kb-004",
+      "kb-017",
+      "kb-010"
+    ]
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Cold brew ko fridge mein rakhne ke baad, kholne ke baad 7 din ke andar finish kar dena best hai.\u0000",
+    "input_tokens": 370,
+    "output_tokens": 65,
+    "latency_s": 0.51,
+    "api_latency_s": 0.51,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "reasons": [
+      "hinglish"
+    ],
+    "kb_ids": [
+      "kb-008",
+      "kb-002",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "instant coffee mein kitna caffeine hai?",
+    "answer": "Instant coffee mein ek cup mein lagbhag 60 mg caffeine hota hai.",
+    "input_tokens": 346,
+    "output_tokens": 49,
+    "latency_s": 0.32,
+    "api_latency_s": 0.32,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "reasons": [
+      "hinglish"
+    ],
+    "kb_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-020"
+    ]
+  },
+  {
+    "question": "Do you have a decaf option?",
+    "answer": "Sorry, we don’t have a decaf option. Our lowest‑caffeine choice is the instant coffee (~60 mg per cup). Let me know if you’d like to try that or need help with anything else!",
+    "input_tokens": 301,
+    "output_tokens": 63,
+    "latency_s": 0.49,
+    "api_latency_s": 0.48,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-011",
+      "kb-014"
+    ]
+  },
+  {
+    "question": "Does your cold brew have sugar or milk in it?",
+    "answer": "Daily Brew cold brew contains only water and 100% Arabica coffee—no added sugar, no milk, and no preservatives. It’s fully vegan.",
+    "input_tokens": 377,
+    "output_tokens": 49,
+    "latency_s": 0.51,
+    "api_latency_s": 0.51,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-010",
+      "kb-007",
+      "kb-002"
+    ]
+  },
+  {
+    "question": "Is there any discount code right now?",
+    "answer": "Yes! Use code **BREW15** for a flat 15% off on orders above ₹999. Plus, you get free delivery on any order over ₹499 (orders below ₹499 have a ₹49 delivery fee).",
+    "input_tokens": 359,
+    "output_tokens": 86,
+    "latency_s": 0.46,
+    "api_latency_s": 0.46,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-012",
+      "kb-018",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "My cold brew bottle arrived leaking, what do I do?",
+    "answer": "It sounds like your bottle was damaged during shipping. Please take a photo of the leak and send it to support within 48 hours of delivery. They’ll arrange a free replacement or full refund.",
+    "input_tokens": 368,
+    "output_tokens": 58,
+    "latency_s": 0.67,
+    "api_latency_s": 0.67,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-016",
+      "kb-005",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "Can I pay cash on delivery?",
+    "answer": "Yes, you can pay Cash on Delivery for orders up to ₹2,000. There’s a ₹30 handling fee for COD payments.",
+    "input_tokens": 357,
+    "output_tokens": 54,
+    "latency_s": 0.44,
+    "api_latency_s": 0.44,
+    "retries": 0,
+    "route": "llm",
+    "model": "openai/gpt-oss-20b",
+    "reasons": [
+      "simple"
+    ],
+    "kb_ids": [
+      "kb-014",
+      "kb-017",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore I can visit?",
+    "answer": "I'm not sure about that one, and I don't want to guess. Would you like me to connect you to our support team? They're available Mon–Sat, 9 AM–7 PM IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "api_latency_s": 0.0,
+    "retries": 0,
+    "route": "skip:no-kb",
+    "model": null,
+    "reasons": [
+      "no-kb-match"
+    ],
+    "kb_ids": []
+  }
+]
