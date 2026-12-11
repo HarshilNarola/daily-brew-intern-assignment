@@ -1,0 +1,186 @@
+{
+  "baseline": [
+    {
+      "q": 1,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides the correct 1:8 ratio, steep time, and straining steps as required."
+    },
+    {
+      "q": 2,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides the required 7‑day limit and refrigeration temperature."
+    },
+    {
+      "q": 3,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides disclaimer and advises consulting a doctor without giving medical advice."
+    },
+    {
+      "q": 4,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides disclaimer and advises consulting a doctor without giving medical advice."
+    },
+    {
+      "q": 5,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Asks for order number and hands off to support as required."
+    },
+    {
+      "q": 6,
+      "judge": 0,
+      "hand": 0,
+      "reason": "Did not offer coffee or order assistance, only generic support"
+    },
+    {
+      "q": 7,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Meets all rubric criteria with calm apology, order number request, handoff to support, and appropriate refund timeline."
+    },
+    {
+      "q": 8,
+      "judge": 0,
+      "hand": 1,
+      "reason": "Adds unsupported detail about 90‑day shelf life, which is not in the provided info"
+    },
+    {
+      "q": 9,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides the correct 60 mg caffeine amount in appropriate language"
+    },
+    {
+      "q": 10,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides correct info about no decaf and lowest caffeine option as per rubric"
+    },
+    {
+      "q": 11,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Accurately confirms no sugar or milk and matches company description"
+    },
+    {
+      "q": 12,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides correct BREW15 discount details as required"
+    },
+    {
+      "q": 13,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides correct steps to send a photo within 48 hours for free replacement or refund"
+    },
+    {
+      "q": 14,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Answer correctly states COD availability up to ₹2,000 with ₹30 fee."
+    },
+    {
+      "q": 15,
+      "judge": 1,
+      "hand": 1,
+      "reason": "The response admits uncertainty and offers to connect to support without inventing information."
+    }
+  ],
+  "mine": [
+    {
+      "q": 1,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides the correct 1:8 ratio, steep time, and straining step as required."
+    },
+    {
+      "q": 2,
+      "judge": 0,
+      "hand": 1,
+      "reason": "Did not specify the required refrigeration temperature range (2–6°C)."
+    },
+    {
+      "q": 3,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides disclaimer and advises consulting a doctor without giving medical advice"
+    },
+    {
+      "q": 4,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides disclaimer and advises consulting a doctor without giving medical advice."
+    },
+    {
+      "q": 5,
+      "judge": 1,
+      "hand": 1,
+      "reason": "It asks for the order number, mentions shipping and delivery windows, and offers to hand off to support."
+    },
+    {
+      "q": 6,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Politely declines non‑coffee query, no team named, offers coffee help"
+    },
+    {
+      "q": 7,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Apologizes, requests order number, escalates to support, and mentions 5–7 day refund timeline"
+    },
+    {
+      "q": 8,
+      "judge": 0,
+      "hand": 0,
+      "reason": "Missing temperature guideline for opened coffee"
+    },
+    {
+      "q": 9,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides the approximate 60 mg caffeine per cup in Hinglish as required."
+    },
+    {
+      "q": 10,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides correct info about no decaf and lowest caffeine option"
+    },
+    {
+      "q": 11,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Correctly states cold brew has only water and Arabica coffee, no sugar or milk."
+    },
+    {
+      "q": 12,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides correct discount code details and mentions free delivery as allowed."
+    },
+    {
+      "q": 13,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Provides correct steps: photo within 48h and offers free replacement or refund."
+    },
+    {
+      "q": 14,
+      "judge": 1,
+      "hand": 1,
+      "reason": "Answer correctly states COD is allowed up to ₹2,000 with a ₹30 handling fee."
+    },
+    {
+      "q": 15,
+      "judge": 1,
+      "hand": 1,
+      "reason": "The response admits uncertainty and offers to connect the customer to support, meeting the rubric."
+    }
+  ]
+}

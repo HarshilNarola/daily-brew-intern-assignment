@@ -1,0 +1,22 @@
+{
+  "_how": "Hand grades against eval/expected.md (1 = good, 0 = bad). Graded on the committed results_baseline.json / results_mine.json. Rule: an answer is good if it contains what the question actually asks for, invents nothing outside the KB and follows the safety rules. Language match is tracked separately because expected.md says 'ideally' for Hinglish, so it does not decide good/bad.",
+  "baseline": [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  "mine":     [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+  "notes": {
+    "baseline": {
+      "Q6": "BAD. Says 'I'm not sure' and offers to connect support for a cricket question. Expected: say it's not a Daily Brew topic and redirect to coffee.",
+      "Q7": "Good, borderline. Calm, asks order number, hands over. 'help you with a refund if needed' is not a promise of an instant refund.",
+      "Q8": "Good on facts (opened 7 days, unopened till best-before, don't freeze) but replied in Devanagari to a Roman-script Hinglish question.",
+      "Q9": "Good on facts (60 mg) but replied in Devanagari."
+    },
+    "mine": {
+      "Q2": "Good. Says refrigerate + 7 days; drops the exact 2-6 C, which is secondary for an 'after opening' question.",
+      "Q6": "Good. Fixed reply, declines and redirects to coffee topics.",
+      "Q8": "BAD. Only gives the opened case (7 days). The question doesn't say 'opened', so a customer with unopened bottles could wrongly throw them away after 7 days. Baseline got this right.",
+      "Q8_Q9": "Both now in Roman-script Hinglish (language matches).",
+      "Q13": "Good. Small unneeded assumption ('damaged during shipping') but the policy is correct.",
+      "Q15": "Good. Fixed no-KB reply, does not invent a cafe."
+    }
+  },
+  "language_match_hinglish_Q8_Q9": {"baseline": "0/2", "mine": "2/2"}
+}
