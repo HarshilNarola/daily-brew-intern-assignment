@@ -1,7 +1,39 @@
 {
   "_how": "Hand grades against eval/expected.md (1 = good, 0 = bad). Graded on the committed results_baseline.json / results_mine.json. Rule: an answer is good if it contains what the question actually asks for, invents nothing outside the KB and follows the safety rules. Language match is tracked separately because expected.md says 'ideally' for Hinglish, so it does not decide good/bad.",
-  "baseline": [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  "mine":     [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+  "baseline": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "mine": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
   "notes": {
     "baseline": {
       "Q6": "BAD. Says 'I'm not sure' and offers to connect support for a cricket question. Expected: say it's not a Daily Brew topic and redirect to coffee.",
@@ -18,5 +50,13 @@
       "Q15": "Good. Fixed no-KB reply, does not invent a cafe."
     }
   },
-  "language_match_hinglish_Q8_Q9": {"baseline": "0/2", "mine": "2/2"}
+  "language_match_hinglish_Q8_Q9": {
+    "baseline": "0/2",
+    "mine": "2/2"
+  },
+  "answers_fingerprint": {
+    "baseline": "fd8b195555c734e3",
+    "mine": "d6405cbcfcbaebf3"
+  },
+  "_fingerprint_how": "sha256 of the 15 answers joined by newlines (first 16 hex chars). compare.py only shows these grades if the results files still match."
 }

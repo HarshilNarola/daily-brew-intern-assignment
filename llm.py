@@ -40,10 +40,11 @@ _client = None
 def _get_client():
     global _client
     if _client is None:
-        _client = httpx.Client(
-            timeout=60,
-            headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
-        )
+        key = os.getenv("GROQ_API_KEY", "")
+        if not key or key == "your-key-here":
+            sys.exit("GROQ_API_KEY is missing: copy .env.example to .env and paste your key "
+                     "(free at https://console.groq.com/keys).")
+        _client = httpx.Client(timeout=60, headers={"Authorization": f"Bearer {key}"})
     return _client
 
 

@@ -44,9 +44,12 @@ def judge(question, answer, rubric):
 def main():
     rubrics = load_rubrics()
     hand = json.load(open("eval/grades.json", encoding="utf-8"))
+    from compare import fingerprint
     out, cost = {}, 0.0
     for name, path in [("baseline", "results_baseline.json"), ("mine", "results_mine.json")]:
         rows = json.load(open(path, encoding="utf-8"))
+        if hand.get("answers_fingerprint", {}).get(name) != fingerprint(rows):
+            print(f"WARNING: {path} changed since hand grading; 'hand' agreement below is not meaningful.")
         out[name] = []
         for i, (r, rubric) in enumerate(zip(rows, rubrics)):
             v, ti, to = judge(r["question"], r["answer"], rubric)

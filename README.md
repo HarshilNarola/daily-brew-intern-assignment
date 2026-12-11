@@ -33,6 +33,8 @@ Groq's free tier rate-limits requests per minute. Lines like `[retry 1/8 in 10s:
 - **Cost is down 80.4%, and input tokens are down 77.1%.** Quality is the same at 14/15.
 - **LLM calls:** the baseline makes 15, all to the big model. Mine makes 12 (5 big, 7 small) and answers 3 questions with no LLM call.
 - The table comes from `python eval/compare.py`, which reads the committed `results_*.json` files. No number in it was typed by hand.
+- **Reproducible:** a second full run from a fresh clone of this repo gave ₹42.01 vs ₹8.34 (**80.1%** cheaper) with the same token averages, so the saving is stable from run to run.
+- **If you rerun,** the answers change, so `compare.py` shows **"regrade needed"** instead of reusing my grades. `eval/grades.json` stores a fingerprint of the exact answers it graded.
 
 ### Cost formula
 
@@ -119,7 +121,7 @@ Adding a third country then means one config file, a few market-specific KB entr
 
 | Path | What |
 |---|---|
-| `baseline.py` | Starter code, unchanged apart from `call_llm` and two extra fields in the result |
+| `baseline.py` | Starter code. Changes: `call_llm` filled in, two extra result fields (`api_latency_s`, `retries`), and `encoding="utf-8"` on the results file (the original crashes on Windows when writing ₹) |
 | `brewbuddy.py` | The cheaper version |
 | `llm.py` | Groq client, retries, prices, `cost_inr()` |
 | `kb/` | 20 KB entries (5 given + 15 mine) |

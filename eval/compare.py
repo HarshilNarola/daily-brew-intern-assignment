@@ -7,6 +7,7 @@ with prices from llm.PRICES_USD_PER_M for the model that actually answered.
 Skipped questions (no LLM call) cost 0 and count in the averages: that is the real
 per-question cost a customer stream would see.
 """
+import hashlib
 import json
 import os
 import sys
@@ -19,6 +20,11 @@ GRADES_FILE = "eval/grades.json"  # hand grades: {"baseline": [1,0,...], "mine":
 
 def load(path):
     return json.load(open(path, encoding="utf-8"))
+
+
+def fingerprint(rows):
+    """Identifies exactly which answers were graded (see eval/grades.json)."""
+    return hashlib.sha256("\n".join(r["answer"] for r in rows).encode("utf-8")).hexdigest()[:16]
 
 
 def summarise(rows, default_model):
@@ -42,9 +48,17 @@ def main():
     grades = load(GRADES_FILE) if os.path.exists(GRADES_FILE) else {}
     s_base, s_mine = summarise(base, llm.BIG_MODEL), summarise(mine, llm.BIG_MODEL)
 
+    rows_by_name = {"baseline": base, "mine": mine}
+
     def good(name):
         g = grades.get(name)
-        return f"{sum(g)}/{len(g)}" if g else "(grade me)"
+        if not g:
+            return "(grade me)"
+        # Hand grades only apply to the exact answers that were graded. After a rerun
+        # the answers change, and showing old grades would be misleading.
+        if grades.get("answers_fingerprint", {}).get(name) != fingerprint(rows_by_name[name]):
+            return "regrade needed"
+        return f"{sum(g)}/{len(g)}"
 
     print("| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) "
           "| Avg latency (s) | Good answers (out of 15) |")
