@@ -1,16 +1,5 @@
-# AI session logs
+# Session logs
 
-Raw transcripts of the Claude Code sessions used to build this project, exported with `/export`.
+This folder has the Claude Code session for this project, exported with `/export` and not edited. It covers the setup, Part B, Part C and the checks afterwards.
 
-| File | What |
-|---|---|
-| `session-1.txt` | The whole build: setup, Part B (baseline, retrieval, routing, eval), Part C (support tool), audits |
-
-Things worth looking at in the log:
-- The provider switches (Gemini → Groq) and why.
-- The retrieval dry run before spending API calls.
-- Hand grading, and the LLM judge disagreeing.
-- The `{{ o.items }}` bug found by reading the rendered page.
-- The fresh-clone audits.
-
-`AI_NOTES.md` summarises the mistakes and fixes.
+`AI_NOTES.md` has a summary of what went wrong and how it was fixed.

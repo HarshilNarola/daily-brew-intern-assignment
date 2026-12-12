@@ -1,5 +1,5 @@
 {
-  "_how": "Hand grades against eval/expected.md (1 = good, 0 = bad). Graded on the committed results_baseline.json / results_mine.json. Rule: an answer is good if it contains what the question actually asks for, invents nothing outside the KB and follows the safety rules. Language match is tracked separately because expected.md says 'ideally' for Hinglish, so it does not decide good/bad.",
+  "_how": "Grades against eval/expected.md (1 = good, 0 = bad), drafted by Claude Code. Based on the committed results_baseline.json / results_mine.json. Rule: an answer is good if it contains what the question actually asks for, invents nothing outside the KB and follows the safety rules. Language match is tracked separately because expected.md says 'ideally' for Hinglish, so it does not decide good/bad.",
   "baseline": [
     1,
     1,

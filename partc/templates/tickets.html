@@ -17,6 +17,7 @@
         <div class="muted">Latest order</div>
         <b>{{ o.order_id }}</b> <span class="badge s-{{ o.status }}">{{ o.status }}</span>
         {% if o.order_id in stuck_ids %}<span class="badge flag">stuck &gt;{{ stuck_days }}d</span>{% endif %}
+        {# o['items'], not o.items: see the AI MISTAKE note in search.html #}
         <div>{{ o['items'] }} · ₹{{ o.total }}</div>
         <div class="muted">placed {{ o.created_at[:10] }}{% if o.shipped_at %} · shipped {{ o.shipped_at[:10] }} via {{ o.courier }} ({{ o.awb }}){% endif %}{% if o.delivered_at %} · delivered {{ o.delivered_at[:10] }}{% endif %}</div>
       {% else %}

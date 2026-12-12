@@ -180,8 +180,9 @@ def answer(question):
     must = ["kb-003"] if "medical" in p["reasons"] else []
     entries = retrieve(question, must_include=must)
     if not entries:
-        # No KB entry shares a single word with the question: the model has nothing
-        # to ground on and (we saw) invents an answer. Don't ask it.
+        # AI MISTAKE: the first version called the LLM even when no KB entry matched, and it
+        # invented "we don't have a physical cafe... online subscription service" (Q15).
+        # FIX: with no matching entry, skip the LLM and give a fixed "I'm not sure" reply.
         return _fixed(question, "skip:no-kb", ["no-kb-match"], start)
     kb_text = "\n".join(f"- id: {e['id']}\n  topic: {e['topic']}\n  text: {e['text']}" for e in entries)
     text, tok_in, tok_out = llm.call_llm(SYSTEM_PROMPT.format(kb=kb_text), question, model=p["model"])

@@ -28,6 +28,8 @@
         <td>{{ o.courier or '–' }}<br><span class="muted">{{ o.awb or '' }}</span></td>
         <td>{{ (o.shipped_at or '–')[:10] }}</td>
         <td>{{ (o.delivered_at or '–')[:10] }}</td>
+        {# AI MISTAKE: the AI wrote o.items, which is Python's built-in dict.items() function, so the page
+           showed "<built-in method items...>". FIX: o['items'] reads our data field. Tests had all passed. #}
         <td>{{ o['items'] }}</td>
         <td>₹{{ o.total }}</td>
       </tr>

@@ -75,6 +75,9 @@ def main():
     print(f"Latency = API time of the successful call only. Wall-clock incl. rate-limit retries: "
           f"baseline {s_base['avg_wall_latency']:.2f}s, mine {s_mine['avg_wall_latency']:.2f}s")
 
+    prices = ", ".join(f"{m.replace('openai/', '')} ${i}/${o}" for m, (i, o) in llm.PRICES_USD_PER_M.items())
+    print(f"Rates used: 1 USD = ₹{llm.USD_TO_INR:.2f} | input/output per 1M tokens: {prices}")
+
     print("\nPer question (mine):")
     for i, (b, m) in enumerate(zip(base, mine), 1):
         model = (m.get("model") or "-").replace("openai/", "")

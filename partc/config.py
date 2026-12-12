@@ -24,5 +24,7 @@ def stuck_cutoff(as_of=None):
 
 def is_stuck(order, as_of=None):
     """The ONE definition of 'stuck', used by the Flags page, badges and replies alike."""
+    # AI MISTAKE: replies counted whole days but the Flags page used exact time, so DB10660 was
+    # flagged as stuck while its reply said "on its way". FIX: both now use this one function.
     return (order["status"] == "shipped" and bool(order.get("shipped_at"))
             and dt.datetime.fromisoformat(order["shipped_at"]) < stuck_cutoff(as_of))

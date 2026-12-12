@@ -13,21 +13,21 @@ import time
 import httpx
 from dotenv import load_dotenv
 
-load_dotenv()
+# override=True: .env wins over old values a terminal may still remember (e.g. a previous USD_TO_INR).
+load_dotenv(override=True)
 
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 BIG_MODEL = os.getenv("BIG_MODEL", "openai/gpt-oss-120b")
 SMALL_MODEL = os.getenv("SMALL_MODEL", "openai/gpt-oss-20b")
 
-# USD per 1M tokens (input, output), Groq on-demand pricing after the
-# 1 Dec 2026 price change (reported by pricingsaas.com). VERIFY at
-# groq.com/pricing before quoting in the README.
+# USD per 1M tokens (input, output), Groq on-demand pricing.
+# Checked against Groq's own model pricing table on 12 Dec 2026.
 # (Llama 3.x models were not available on our key: enterprise-only since Aug 2026.)
 PRICES_USD_PER_M = {
     "openai/gpt-oss-120b": (0.33, 0.71),
     "openai/gpt-oss-20b": (0.17, 0.36),
 }
-USD_TO_INR = float(os.getenv("USD_TO_INR", "88"))
+USD_TO_INR = float(os.getenv("USD_TO_INR", "92.40"))
 
 # Stats for the most recent call_llm(), so runners can report honest latency:
 # wall-clock latency includes retry waits caused by our flaky network / 5xx,
